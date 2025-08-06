@@ -1,0 +1,103 @@
+<!DOC TYPE html>
+<html>
+<head>
+     <title>slides </title>
+     <script>
+      let a=10;
+      let b=20;
+      let sum=a+b;
+      console.log(sum);
+      document.writeln(sum);
+     </script>
+<style> 
+​.marquee-wrapper {
+      overflow: hidden;
+      width: 100%;
+  
+    .marquee-inner {
+      display: flex;
+    }
+    .marquee-inner .ratio {
+      flex-shrink: 0;
+      margin-right: 30px;
+      width: clamp(300px, 20vw, 500px);
+      object-fit: cover;
+      overflow: hidden;
+    }
+    .marquee-inner .ratio img {
+      object-fit: cover;
+          transition: all 0.5s;
+    }
+    .marquee-inner .ratio:hover img {
+    -webkit-transform: scale(1.1) rotate(3deg);
+    transform: scale(1.1) rotate(3deg);
+    -webkit-filter: brightness(50%);
+    filter: brightness(50%);
+}
+@mrdia screen(max-width:450px)
+{
+
+}
+</style>
+</head>
+<body>
+    
+  <div class="container-fluid py-5 bg-danger text-white text-center">
+  <h1>Marquee Image Slider</h1>
+  <p>Continuous auto-scrolling images – seamless loop & hover to pause</p>
+</div>
+<div class="container-fluid my-4">
+  <div class="marquee-wrapper">
+    <div class="marquee-inner">
+      <div class="ratio ratio-1x1">
+<img src="https://i.ibb.co/CKNmhMX/blog1.jpg" alt="1">
+      </div>
+      <div class="ratio ratio-1x1">
+<img src="https://i.ibb.co/9p3Cnk9/slider-2.jpg" alt="2">
+      </div>
+      <div class="ratio ratio-1x1">
+<img src="https://i.ibb.co/VgLF55D/slider-1.jpg" alt="3">
+      </div>
+      <div class="ratio ratio-1x1">
+<img src="https://i.ibb.co/sC4SgqP/slider-3.jpg" alt="4">
+      </div>
+      <div class="ratio ratio-1x1">
+<img src="https://i.ibb.co/QP6Nmpf/image-1-about.jpg" alt="5">
+      </div>
+      <div class="ratio ratio-1x1">
+<img src="https://i.ibb.co/JvN0NVB/image-2-about.jpg" alt="6">
+      </div>
+      <div class="ratio ratio-1x1">
+      <img src="https://i.ibb.co/CKNmhMX/blog1.jpg" alt="7">
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+  const container = document.querySelector(".marquee-inner");
+  const clones = container.cloneNode(true);
+  container.appendChild(clones);
+
+  let scrollAmount = 0;
+  let isPaused = false;
+
+  function marqueeScroll() {
+    if (!isPaused) {
+      scrollAmount += 1; // speed
+      container.style.transform = `translateX(-${scrollAmount}px)`;
+      if (scrollAmount >= container.scrollWidth / 2) {
+        scrollAmount = 0;
+      }
+    }
+    requestAnimationFrame(marqueeScroll);
+  }
+  marqueeScroll();
+
+  const wrapper = document.querySelector(".marquee-wrapper");
+  wrapper.addEventListener("mouseenter", () => isPaused = true);
+  wrapper.addEventListener("mouseleave", () => isPaused = false);
+});
+</script>
+</body>
+
